@@ -1,143 +1,91 @@
-# Wide World Importers · Supply Chain Analytics Portfolio
+![Isometric warehouse dispatching a shipment. Wide World Importers, January 2013 to May 2016.](docs/showcase/warehouse.gif)
 
-![SQL Server](docs/dashboard/sql-server.png) ![Power BI](docs/dashboard/power-bi.png)
+# Wide World Importers | Omar Rezk’s analytics portfolio
 
-Where should a wholesaler focus first when most demand is fulfilled, overall margins look healthy, and two suppliers account for almost all purchasing? Our six-member DEPI graduation team used Microsoft’s Wide World Importers sample to trace those questions from individual order and invoice lines to an eight-page Power BI report.
+**[Live Demo ↗](https://omarrez2.github.io/meridian-intelligence/) · [Open the Power BI report](08_Power_BI/Supply%20Chain.pbix) · [Download the presentation](09_Final_Presentation_and_Reports/Presentation/Wide%20World%20Importers%20-%20Supply%20Chain%20Analytics.pptx)**
 
-**[Live Demo](https://omarrez2.github.io/meridian-intelligence/)** · [Open the Power BI report](08_Power_BI/Supply%20Chain.pbix) · [Download the 25-slide presentation](09_Final_Presentation_and_Reports/Presentation/Wide%20World%20Importers%20-%20Supply%20Chain%20Analytics.pptx) · [Read the user manual](09_Final_Presentation_and_Reports/User_Manual/WWI_Power_BI_User_Manual.md)
+**Team Leader · SQL, Python and Power BI integration**
 
-## Meridian Supply Chain Intelligence
+I led the six-member DEPI graduation team that delivered this project. My individual work included the [CSV cleaning workflow](03_Data_Cleaning/01_Full_Data_Cleaning.ipynb). I contributed across SQL analysis, EDA, warehousing and Power BI, then brought the validation evidence together for submission. One example below follows a dashboard total back to 228,265 invoice lines. [Official collaborative repository](https://github.com/nhahub/NHA-5-272)
 
-Explore an observed result, check how predictable it was, then test a decision against the recorded baseline. Each view opens in the independently deployed web app.
+## What the operating totals conceal
 
-### Explore the sales mix
+Across **41 months**, Wide World Importers billed **$172.26M** and recorded **$85.73M** in line profit. Its warehouse picked **96.13%** of ordered units. Those totals give management a baseline. The exceptions point to specific work for pricing, purchasing and fulfillment. [CSV and DAX reconciliation](08_Power_BI/README.md)
 
-Select a year in the [Observatory](https://omarrez2.github.io/meridian-intelligence/#/observatory), then choose a customer segment or product family to filter the workspace. The 2015 view below shows $53.99M in net revenue. Select a month on the chart to inspect its breakdown.
+![Executive Overview from the submitted Power BI report, with unit fill rate, stock value, and sales and fulfillment trends.](docs/dashboard/executive-overview.png)
 
-[![Observatory filtered to 2015, showing net revenue, gross profit and revenue by customer segment](docs/meridian/observatory.png)](https://omarrez2.github.io/meridian-intelligence/#/observatory)
-
-<details>
-<summary><strong>Forecasting · How well did the baselines predict monthly revenue?</strong></summary>
-
-Open **Forecast check** in the [Analytics Lab](https://omarrez2.github.io/meridian-intelligence/#/lab). Compare the last observed value, seasonal baseline and moving averages against historical revenue. Switch the forecast horizon to see how the ranking changes.
-
-[![Historical revenue and baseline forecast comparison in the Analytics Lab](docs/meridian/lab.png)](https://omarrez2.github.io/meridian-intelligence/#/lab)
-
-</details>
-
-<details>
-<summary><strong>Decision support · What if every price rose by 5%?</strong></summary>
-
-Choose **Lift every price 5%** in the [Decision Simulator](https://omarrez2.github.io/meridian-intelligence/#/simulator). With recorded volume held constant, the scenario shows $94.34M in gross profit. Change the volume assumption or pin two scenarios side by side to see how sensitive the result is.
-
-[![Decision Simulator showing scenario gross profit of 94.34 million dollars after a five-percent price increase](docs/meridian/simulator.png)](https://omarrez2.github.io/meridian-intelligence/#/simulator)
-
-</details>
-
-## Power BI report
-
-![Executive Overview from the submitted Power BI report](docs/dashboard/executive-overview.png)
-
-## My role as Team Leader
-
-I coordinated the six-member DEPI graduation team and brought its work together for the official submission. My individual cleaning notebook documents the reference pipeline I contributed. My integration work connected the warehouse, Power BI deliverables and validation evidence so reviewers could trace a dashboard total back to the invoice lines. Ahmed supplied the adopted warehouse and report. The team credits below identify each member’s responsibility.
-
-[Individual cleaning notebook](03_Data_Cleaning/01_Full_Data_Cleaning.ipynb) · [Integrated release evidence](07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md) · [Original collaborative submission](https://github.com/nhahub/NHA-5-272)
-
-## Decisions supported by the analysis
-
-| Operating question | Evidence from the sample | Proposed action |
-
-|---|---|---|
-
-| Where is demand going unfilled? | 360,276 of 9,310,904 ordered units went unpicked. Unit fill was 96.13%. | Rank items by both missing units and order value. Use the first list for picking capacity and the second for commercial follow-up. |
-
-| Where does sourcing depend on very few suppliers? | Fabrikam and Litware accounted for 99.98% of expected purchase order value. | Review lead times and alternative sources for the items these suppliers cover. |
-
-| Which products warrant a pricing review? | Four mask sizes accounted for 274,500 of 320,493.55 in losses on negative-profit lines (85.65%). | Check unit cost, discount and pack size for these four items before changing prices across the catalog. |
-
-| Which inventory numbers need reconciliation? | For 227 items, current holdings differed from the balance reconstructed from stock movements. | Trace opening balances and movement timing before using the differences to change reorder quantities. |
-
-The observed period runs from January 2013 through May 2016. The final calendar year is partial. The actions above are proposals for an operating review. [SQL results and independent checks](07_Testing_and_Validation/SQL_Defense_Evidence.md)
-
-<details>
-
-<summary>View the sourcing and suppliers dashboard</summary>
-
-![Sourcing and suppliers page from the final presentation](docs/dashboard/sourcing-and-suppliers.png)
-
-</details>
-
-## From the source to the report
-
-~~~mermaid
-
-flowchart LR
-
-    A[WideWorldImporters OLTP] --> B[Bronze · 48 tables]
-
-    B --> C[Silver · 31 tables]
-
-    C --> D[Gold · 18 views]
-
-    C --> E[Power BI import model]
-
-    D --> E
-
-    E --> F[Eight report pages]
-
-    A --> G[16 CSV exports]
-
-    G --> H[Independent Python checks]
-
-    H --> I[Reconcile SQL and DAX results]
-
-    E --> I
-
-~~~
-
-The delivered warehouse was restored from the team’s SQL Server backup. The diagram shows its logical lineage. A clean rebuild from OLTP remains unverified. Power BI imports 11 Gold views and three Silver tables. Six transaction facts keep invoices, orders, purchases, stock movements and the two ledgers at their own grains. [Warehouse design](docs/TECHNICAL_DOCUMENTATION.md) · [Power BI model and source map](08_Power_BI/README.md)
-
-| Technical highlight | What to inspect |
-
+| Finding in the sample | Proposed operating decision |
 |---|---|
+| **360,276 units went unpicked** out of 9,310,904 ordered. Ranking products by missing units and by missing order value gives different priorities. | Give the warehouse a volume-based picking queue and the commercial team a value-based follow-up list. |
+| **Four mask sizes accounted for 85.65% of gross line losses**, or $274,500 out of $320,493.55. | Audit cost, discount and pack size on those four SKUs before considering a catalog-wide price change. |
+| **Two suppliers represented 99.98% of expected purchase order value** across seven suppliers. | Review lead times and alternative sources for items supplied by Fabrikam and Litware. |
 
-| SQL and ETL | Follow one invoice line through Silver and Gold. The reconciliation checks 228,265 invoice-line keys, 172,261,341.20 billed net and 85,729,180.90 recorded profit. [SQL queries](02_Data_Understanding/sql/read_only/WWI_SQL_Defense_Showcase.sql) · [Candidate ETL](03_Data_Cleaning/candidate/README.md) |
+The source covers January 2013 through May 2016. Purchasing figures measure expected order value. [SQL results](07_Testing_and_Validation/SQL_Defense_Evidence.md) · [Executed picking analysis](04_Exploratory_Data_Analysis/EDA/notebooks/WWI_Python_Defense_Showcase.ipynb)
 
-| Python | Inspect the executed notebook that compares picking priorities by units and value against source order lines. [Analysis notebook](04_Exploratory_Data_Analysis/EDA/notebooks/WWI_Python_Defense_Showcase.ipynb) |
+## How one invoice line reaches the report
 
-| DAX | All 42 Mugs items also belong to Novelty Items. Selecting both groups returns 91 distinct items and the same billed value as Novelty Items alone. The release record covers 71 measures in three filter contexts. [Release checks](07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md) |
+![Warehouse lineage through Bronze, Silver and Gold to Power BI. CSV exports support independent Python checks, Meridian forecasts and decision scenarios.](docs/showcase/lineage.gif)
 
-| Forecasting | Four monthly revenue baselines were backtested after a 24-month warm-up. The three-month moving average had the lowest one-month-ahead MAE across 17 observations. The last observed value won at three months ahead. Choose the baseline for the planning horizon. [Implementation and results](04_Exploratory_Data_Analysis/Forecast_Backtest/README.md) |
+1. **Operational data and SQL.** Order lines record demand, invoice lines record billing, and stock movements record inventory events. The team profiled their keys and joined each fact at its own grain. A Silver-to-Gold check reconciled **228,265 invoice lines**, their billed value and their recorded profit. [Source dictionary](00_Source_Data/CSV_Exports/Data_Dictionary.md) · [Read the SQL](02_Data_Understanding/sql/read_only/WWI_SQL_Defense_Showcase.sql)
+2. **Python cleaning and EDA.** Sixteen source CSVs provided an independent comparison. The cleaning work retained negative-profit lines and missing operational values. Holdings differed from the movement-based balance for **227 items**. Trace opening balances and movement timing before changing reorder quantities. [Cleaning notebook](03_Data_Cleaning/01_Full_Data_Cleaning.ipynb) · [EDA figures and tables](04_Exploratory_Data_Analysis/Presentation_Evidence/)
+3. **ETL and warehouse.** The team’s SQL Server warehouse contains **48 Bronze tables, 31 Silver tables and 18 Gold views**. In a separate test database, 14 candidate cleaning components reproduced all 31 Silver outputs. The submitted report used Ahmed’s restored warehouse. A clean rebuild from OLTP remains unverified. [Warehouse SQL](06_ETL_and_Data_Warehouse/sql/) · [Candidate ETL evidence](03_Data_Cleaning/candidate/README.md)
+4. **Data modeling, DAX and Power BI.** Six transaction facts feed eight report pages. Products can belong to several stock groups, so the model filters distinct items through a membership bridge. All **42 Mugs items** belong to Novelty Items. Selecting both groups returns **91 distinct items** and **$34.88M billed**, the same as Novelty Items alone. The release compared 71 measures in three filter contexts. [DAX definitions](08_Power_BI/MEASURES.md) · [Release validation](07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md)
 
-## Explore the deliverables
+<details>
+<summary><strong>Inspect the Power BI model and the supplier dashboard</strong></summary>
 
-1. **Present the report.** Download the PBIX above and open it in Power BI Desktop. The saved import supports offline analysis. Use the Executive Overview Stock Group filter to reproduce the Mugs example.
+Open the model image at full size to follow its relationships. The Sourcing & Suppliers page below it uses purchasing data to compare expected value and receipts.
 
-2. **Explore the implementation.** Clone or download the repository before opening the [development PBIP](08_Power_BI/Supply%20Chain.pbip) so Desktop can resolve its companion folders. Refresh requires read access to the Gold and Silver objects in a configured copy of the warehouse.
+![Power BI Desktop model view captured in the approved final presentation.](docs/showcase/semantic-model.png)
 
-3. **Trace the evidence.** Phases 00–03 cover [source exports](00_Source_Data/README.md), [planning and responsibilities](01_Project_Planning_and_Documentation/README.md), [profiling](02_Data_Understanding/) and [cleaning](03_Data_Cleaning/). Phases 04–07 cover [EDA](04_Exploratory_Data_Analysis/), [system design](05_System_Analysis_and_Design/), [warehouse SQL references](06_ETL_and_Data_Warehouse/) and [validation](07_Testing_and_Validation/). Phases 08–09 contain the [report](08_Power_BI/) and [presentation materials](09_Final_Presentation_and_Reports/).
+![Sourcing and Suppliers report page showing purchasing value and supplier comparisons.](docs/dashboard/sourcing-and-suppliers.png)
 
-4. **Reproduce the offline comparisons.** From the project root, run `python -B 07_Testing_and_Validation/verify_defense_exports.py`. For the forecast checks, run `node scripts/test-lab.mjs` from the Forecast_Backtest directory with Node 24.
+</details>
 
-## Team and contributions
+## Meridian · Explore, forecast and simulate
+
+Open the independently deployed **[Meridian Supply Chain Intelligence website](https://omarrez2.github.io/meridian-intelligence/)** to investigate the sample in a browser. In the Observatory, choose a year, customer segment or product family, then select a month to see its breakdown. The 2015 view below shows **$53.99M** in net revenue. [Open the Observatory ↗](https://omarrez2.github.io/meridian-intelligence/#/observatory)
+
+[![Meridian Observatory filtered to 2015 with monthly revenue and gross profit beside the segment breakdown.](docs/meridian/observatory.png)](https://omarrez2.github.io/meridian-intelligence/#/observatory)
+
+<details>
+<summary><strong>Forecasting · Which baseline should a planner use?</strong></summary>
+
+The Analytics Lab compares four revenue baselines with rolling historical forecasts after a 24-month warm-up. Across 17 one-month-ahead observations, the three-month moving average had the lowest mean absolute error, about **$277K**. At three months ahead, the last observed value performed best. Choose the baseline for the planning horizon. [Open the Analytics Lab ↗](https://omarrez2.github.io/meridian-intelligence/#/lab) · [Backtest results and implementation](04_Exploratory_Data_Analysis/Forecast_Backtest/README.md)
+
+![Meridian Analytics Lab comparing historical revenue, the moving-average forecast and the competing baselines.](docs/meridian/lab.png)
+
+</details>
+
+<details>
+<summary><strong>Simulation · What would a 5% price increase imply?</strong></summary>
+
+Choose **Lift every price 5%** in the Decision Simulator. Holding sales volume at the recorded level gives **$94.34M in scenario gross profit**. Change the volume assumption or pin two scenarios side by side before deciding whether a price test is worth running. [Open the Decision Simulator ↗](https://omarrez2.github.io/meridian-intelligence/#/simulator)
+
+![Meridian Decision Simulator with a five-percent price lift selected and the scenario gross profit visible.](docs/meridian/simulator.png)
+
+</details>
+
+## Collaborators and contributions
 
 | Contributor | Role and documented contribution |
-
 |---|---|
-
 | **Omar Mahmoud Sobhy Rezk** | **Team Leader, end-to-end development and integration.** Coordinated planning and milestone handoffs, contributed the individual cleaning workflow, integrated SQL, Python, warehouse and Power BI work, and brought validation, documentation and publication together. |
-
 | Ahmed Saleh Abdelzaher | Data engineering and ETL. Supplied the adopted warehouse and Power BI report, and produced the original EDA figures. |
-
 | Sara Mostafa Abdelhafiz | Data analysis and quality. Responsible for profiling, quality rules, anomalies and reconciliation evidence. |
-
 | Abdelrahman Mohammed Fathy | SQL and warehouse design. Responsible for source mapping, fact grain, keys and SQL validation. |
-
 | Samir Magdy Yacoub | Power BI and DAX. Responsible for KPI design, model measures and report interactions. |
-
 | Dr. Ola Abdelkader Mahmoud Mohamed | Business analysis and documentation. Responsible for stakeholder requirements, technical writing and business recommendations. |
 
-[Team roles and responsibilities](01_Project_Planning_and_Documentation/03_Team_Roles.pdf) · [Microsoft sample attribution](00_Source_Data/Microsoft-Sample-License.txt)
+[Team roles and responsibilities](01_Project_Planning_and_Documentation/03_Team_Roles.pdf)
 
-The packaged Power BI report uses HTML Content, HTML Content Secure and Calendar Heatmap. [Custom visual credits and license notices](08_Power_BI/Custom-Visual-Notices.txt)
+## Explore the submission
+
+| Start here | What you can inspect |
+|---|---|
+| [Packaged Power BI report](08_Power_BI/Supply%20Chain.pbix) · [User manual](09_Final_Presentation_and_Reports/User_Manual/WWI_Power_BI_User_Manual.md) | Open the saved import in Power BI Desktop for offline exploration. |
+| [Development PBIP](08_Power_BI/Supply%20Chain.pbip) · [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md) | Download the repository with its report and semantic-model folders. Refresh requires read access to the warehouse’s Gold and Silver objects. |
+| [SQL profiling](02_Data_Understanding/) · [Python cleaning](03_Data_Cleaning/) · [Validation](07_Testing_and_Validation/) | Inspect the source-to-report checks. Run `python -B 07_Testing_and_Validation/verify_defense_exports.py` from the repository root to reproduce the export comparisons. |
+| [Presentation](09_Final_Presentation_and_Reports/Presentation/) · [Infographic](09_Final_Presentation_and_Reports/Infographic/) · [Planning and requirements](01_Project_Planning_and_Documentation/README.md) | Review the business case, project design and final DEPI deliverables. |
+
+[Microsoft sample attribution](00_Source_Data/Microsoft-Sample-License.txt) · [Power BI custom visual credits](08_Power_BI/Custom-Visual-Notices.txt)
