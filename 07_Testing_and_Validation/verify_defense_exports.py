@@ -65,9 +65,9 @@ assert list(g.scope_name)==['Mugs','Novelty Items','In both groups (overlap)','I
 for c in ['distinct_items','full_period_billed_net','billed_net_2015']:
     close(g[c][0]+g[c][1]-g[c][2],g[c][3]);close(g[c][0],g[c][2]);close(g[c][1],g[c][3])
 close(g.distinct_items,[42,91,42,91]);close(g.full_period_billed_net,[3172130,34880309.65,3172130,34880309.65])
-r=(p/'07_Testing_and_Validation/FINAL_INTEGRATION.md').read_text(encoding='utf-8-sig')
-assert all(x in r for x in ['3,172,130.00','34,880,309.65','91 items'])
-r2=(p/'07_Testing_and_Validation/AHMED_REPORT_RESULTS.md').read_text(encoding='utf-8-sig')
+r=(p/'07_Testing_and_Validation/TEST_PLAN_AND_RESULTS.md').read_text(encoding='utf-8-sig')
+assert all(x in r for x in ['3,172,130.00','34,880,309.65','91 distinct items'])
+r2=(p/'07_Testing_and_Validation/SQL_Defense_Evidence.md').read_text(encoding='utf-8-sig')
 assert '10,802,831.00' in r2 and g.billed_net_2015.iloc[3]==10802831
 
 z=q(6);assert len(z)==10 and z.result.eq('MATCH').all()
