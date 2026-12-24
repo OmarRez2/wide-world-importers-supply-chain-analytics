@@ -1,2 +1,5 @@
 # Keep every file byte-for-byte (CSV hashes are verified by the scripts)
 * -text
+
+# Show the reference SQL with T-SQL colours on GitHub
+*.sql.reference linguist-language=TSQL
