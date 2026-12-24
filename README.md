@@ -106,8 +106,14 @@ If sales volume stayed the same, a 5% rise on every price would give **$94.34M**
 |---|---|
 | [Power BI report](08_Power_BI/Supply%20Chain.pbix) · [User manual](09_Final_Presentation_and_Reports/User_Manual/WWI_Power_BI_User_Manual.md) | Open the report offline in Power BI Desktop. The data is saved in the file. |
 | [Development project (PBIP)](08_Power_BI/Supply%20Chain.pbip) · [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md) | Read the report and model as text. Refreshing needs read access to the warehouse. |
-| [SQL profiling](02_Data_Understanding/) · [Python cleaning](03_Data_Cleaning/) · [Validation](07_Testing_and_Validation/) | Follow the checks from source to report. Run `python -B 07_Testing_and_Validation/verify_defense_exports.py` from the repository root to repeat the comparison with the exported SQL results. |
+| [SQL profiling](02_Data_Understanding/) · [Python cleaning](03_Data_Cleaning/) · [Validation](07_Testing_and_Validation/) | Follow the checks from source to report. |
 | [Presentation](09_Final_Presentation_and_Reports/Presentation/) · [Infographic](09_Final_Presentation_and_Reports/Infographic/WWI_Supply_Chain_Analytics_Infographic.png) · [Planning and requirements](01_Project_Planning_and_Documentation/README.md) | Review the business case, the project design and the final deliverables. |
+
+To repeat the comparison with the exported SQL results, run this from the repository root:
+
+```sh
+python -B 07_Testing_and_Validation/verify_defense_exports.py
+```
 
 [Microsoft sample licence](00_Source_Data/Microsoft-Sample-License.txt) · [Power BI custom visual credits](08_Power_BI/Custom-Visual-Notices.txt)
 
