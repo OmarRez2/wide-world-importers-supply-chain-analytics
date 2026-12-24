@@ -1,5 +1,7 @@
-# Candidate requirements, not an installed or certified lock file.
-# Versions observed in Omar's trusted environment where noted.
+# Packages for the notebooks, the cleaning scripts and the checks. Install them with:
+#   python -m pip install -r requirements.txt
+# These are suggested versions, not a tested lock file.
+# Only the scripts that read SQL Server need pyodbc and SQLAlchemy.
 pandas==3.0.6
 numpy==2.5.4
 pyodbc==5.3.0
