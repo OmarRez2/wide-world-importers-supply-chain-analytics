@@ -2,12 +2,12 @@
 
 The SQL design of the warehouse behind our Power BI report. Ahmed Saleh Abdelzaher supplied the warehouse.
 
-| Step | Script | What it does |
-|---|---|---|
-| 1. Bronze tables | [ddl_bronze_layer](sql/data%20warehouse/Extract/ddl_bronze_layer.sql.reference) | Creates 48 tables that match the source |
-| 2. Load | [loading_data_to_bronze](sql/data%20warehouse/Extract/loading_data_to_bronze.sql.reference) | Fills the empty Bronze tables from the WideWorldImporters sample database |
-| 3. Silver tables | [ddl_silver_layer](sql/data%20warehouse/Extract/ddl_silver_layer.sql.reference) | Creates 31 tables for analysis, with explicit rules for computed columns |
-| 4. Gold views | [gold_layer](sql/data%20warehouse/Load/gold_layer.sql.reference) | Builds 18 views. Power BI imports 11 of them, plus 3 Silver tables |
+| Script, in order | What it does |
+|---|---|
+| [1. Bronze tables](sql/data%20warehouse/Extract/ddl_bronze_layer.sql.reference) | Creates 48 tables that match the source |
+| [2. Bronze load](sql/data%20warehouse/Extract/loading_data_to_bronze.sql.reference) | Fills the empty Bronze tables from the WideWorldImporters sample database |
+| [3. Silver tables](sql/data%20warehouse/Extract/ddl_silver_layer.sql.reference) | Creates 31 tables for analysis, with explicit rules for computed columns |
+| [4. Gold views](sql/data%20warehouse/Load/gold_layer.sql.reference) | Builds 18 views. Power BI imports 11 of them, plus 3 Silver tables |
 
 **Start with the Gold views.** A comment above each one says what one row stands for.
 
